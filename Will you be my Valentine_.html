@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Will you be my Valentine?</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe3ea;--ink:#5a1230;--rose:#e0245e;--rose-d:#b01848;--card:#fff8fa;--shadow:rgba(176,24,72,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0a18;--ink:#ffe3ea;--rose:#ff4d85;--rose-d:#ff7aa3;--card:#3d1226;--shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#2a0a18;--ink:#ffe3ea;--rose:#ff4d85;--rose-d:#ff7aa3;--card:#3d1226;--shadow:rgba(0,0,0,.5)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Quicksand',system-ui,sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hearts span{position:absolute;bottom:-40px;color:var(--rose);opacity:.35;animation:float linear infinite}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg)}}
+main{position:relative;z-index:1;padding:24px;max-width:520px;width:100%}
+.big{font-size:84px;line-height:1;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+h1{font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(30px,8vw,46px);margin:12px 0 6px;color:var(--rose)}
+p.sub{margin:0 0 32px;font-size:18px}
+.btns{display:flex;gap:18px;justify-content:center;align-items:center;min-height:70px}
+button{font:700 20px 'Quicksand',system-ui,sans-serif;border:0;border-radius:999px;padding:14px 34px;cursor:pointer;transition:transform .15s}
+#yes{background:var(--rose);color:#fff;box-shadow:0 8px 20px var(--shadow)}
+#yes:hover{transform:scale(1.08)}
+#no{background:var(--card);color:var(--ink);border:2px solid var(--rose);position:relative}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.overlay{position:fixed;inset:0;z-index:10;background:rgba(40,0,20,.55);display:none;align-items:center;justify-content:center;padding:24px}
+.overlay.show{display:flex}
+.modal{background:var(--card);color:var(--ink);border-radius:28px;padding:32px 28px;max-width:380px;width:100%;box-shadow:0 20px 50px var(--shadow);animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.modal .emoji{font-size:56px}
+.modal h2{font-family:'Pacifico',cursive;font-weight:400;color:var(--rose);font-size:32px;margin:8px 0 16px}
+.modal button{background:var(--rose);color:#fff;font-size:17px;padding:10px 26px}
+html,body{height:100dvh;-webkit-text-size-adjust:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:48px}
+.overlay{overflow-y:auto}
+.modal h2{font-size:clamp(24px,7vw,32px);line-height:1.3}
+@media (max-width:480px){
+  main{padding:16px}
+  .big{font-size:64px}
+  p.sub{font-size:16px;margin-bottom:24px}
+  .btns{gap:12px}
+  button{font-size:18px;padding:12px 26px}
+  .modal{padding:26px 20px;border-radius:24px}
+  .modal .emoji{font-size:46px}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .big{font-size:44px}h1{margin:4px 0}p.sub{margin-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){.big,.hearts span{animation:none}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+  <div class="big" aria-hidden="true">💖</div>
+  <h1>Will you be my Valentine?</h1>
+  <p class="sub">I made this page just for you.</p>
+  <div class="btns" id="btns">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No</button>
+  </div>
+</main>
+
+<div class="overlay" id="yesPop" role="dialog" aria-modal="true" aria-labelledby="yesTitle">
+  <div class="modal">
+    <div class="emoji">😍💘</div>
+    <h2 id="yesTitle">I love you kababy!</h2>
+    <button id="yesClose">Aww 💞</button>
+  </div>
+</div>
+
+<div class="overlay" id="noPop" role="dialog" aria-modal="true" aria-labelledby="noTitle">
+  <div class="modal">
+    <div class="emoji">🤨</div>
+    <h2 id="noTitle">What are you trying to do, young lady? 😂</h2>
+    <button id="noClose">Si pole basi!</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var h=document.getElementById('hearts'),sym=['💗','💕','❤️','💖'];
+  for(var i=0;i<18;i++){var s=document.createElement('span');s.textContent=sym[i%4];
+    s.style.left=Math.random()*100+'%';s.style.fontSize=(16+Math.random()*28)+'px';
+    s.style.animationDuration=(8+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';h.appendChild(s);}
+
+  var yes=document.getElementById('yes'),no=document.getElementById('no');
+  var yesPop=document.getElementById('yesPop'),noPop=document.getElementById('noPop');
+  var dodges=0,popTimer=0;
+
+  function dodge(){
+    var pad=12,r=no.getBoundingClientRect();
+    if(no.parentNode!==document.body){no.style.width=r.width+'px';document.body.appendChild(no);no.style.position='fixed';}
+    var w=no.offsetWidth,hh=no.offsetHeight;
+    var x=pad+Math.random()*(window.innerWidth-w-pad*2);
+    var y=pad+Math.random()*(window.innerHeight-hh-pad*2);
+    no.style.left=x+'px';no.style.top=y+'px';no.style.zIndex=5;no.style.transition='left .25s,top .25s';
+    dodges++;
+    noPop.classList.add('show');
+  }
+  ['mouseover','touchstart','pointerdown','focus'].forEach(function(ev){
+    no.addEventListener(ev,function(e){if(ev!=='focus')e.preventDefault();dodge();},{passive:false});
+  });
+  no.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();dodge();});
+  no.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();dodge();}});
+
+  yes.addEventListener('click',function(){
+    yesPop.classList.add('show');
+    for(var i=0;i<24;i++){var s=document.createElement('span');s.textContent='💖';
+      s.style.left=Math.random()*100+'%';s.style.fontSize=(20+Math.random()*30)+'px';
+      s.style.animationDuration=(3+Math.random()*4)+'s';s.style.opacity='.8';h.appendChild(s);}
+  });
+  document.getElementById('yesClose').addEventListener('click',function(){yesPop.classList.remove('show');});
+  document.getElementById('noClose').addEventListener('click',function(){noPop.classList.remove('show');});
+})();
+</script>
+</body>
+</html>
